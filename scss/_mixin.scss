@@ -1,0 +1,115 @@
+@use "variable" as var;
+
+
+@mixin container {
+    padding-left: 20px;
+    padding-right: 20px;
+    float: left;
+    width: 100%;
+}
+
+@mixin row {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+@mixin table {
+    display: table;
+    table-layout: fixed;
+    height: 100%;
+    width: 100%;
+}
+
+@mixin cell {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+@mixin displayInline {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@mixin flex {
+    display: flex;
+    align-items: center;
+}
+
+@mixin h2 ($fontSize: 30px, $lineHight: 32px) {
+    font-size: $fontSize;
+    line-height: $lineHight;
+    font-family: 'Poppins-Medium';
+}
+
+@mixin p ($fontSize: 14px, $lineHight: 22px) {
+    font-family: 'Poppins-Regular';
+    font-size: $fontSize;
+    line-height: $lineHight;
+}
+
+@mixin h3 ($fontSize: 35px, $lineHight: 37px) {
+    font-family: 'Poppins-Bold';
+    font-size: $fontSize;
+    line-height: $lineHight;
+}
+
+@mixin button {
+    display: inline-block;
+    font-family: 'Poppins-Medium';
+    font-size: 14px;
+    line-height: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+@mixin paddingX {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Breakpoint sizes */
+$screen-sm-max: 479px;
+$screen-xs-max: 639px;
+$screen-md-max: 767px;
+$screen-lg-max: 979px;
+$screen-xl-max: 1025px;
+$screen-xxl-max: 1120px;
+
+/* Create the mixin (usually in a separate .scss file) */
+@mixin breakpoint($media) {
+    @if $media ==sm {
+        @media only screen and (max-width: $screen-sm-max) {
+            @content;
+        }
+    }
+
+    @if $media ==xs {
+        @media only screen and (max-width: $screen-xs-max) {
+            @content;
+        }
+    }
+
+    @else if $media ==md {
+        @media only screen and (max-width: $screen-md-max) {
+            @content;
+        }
+    }
+
+    @else if $media ==lg {
+        @media only screen and (max-width: $screen-lg-max) {
+            @content;
+        }
+    }
+
+    @else if $media ==xl {
+        @media only screen and (max-width: $screen-xl-max) {
+            @content;
+        }
+    }
+
+    @else if $media ==xxl {
+        @media only screen and (max-width: $screen-xxl-max) {
+            @content;
+        }
+    }
+}
